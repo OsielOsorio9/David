@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villa da Parfum - Elegancia que perdura</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables y reset */
+        :root {
+            --color-white: #ffffff;
+            --color-black: #000000;
+            --color-gold: #d4af37;
+            --color-gold-light: #f1e5b9;
+            --color-dark: #1a1a1a;
+            --font-serif: 'Times New Roman', Georgia, serif;
+            --font-sans: 'Helvetica', Arial, sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--color-white);
+        }
+
+        /* Partículas de fondo */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: var(--color-gold);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                transform: translateY(-20px) translateX(20px);
+            }
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+        }
+
+        /* Encabezado fijo */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.7rem 2rem;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--color-black);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--color-gold);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-gold);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-gold);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), url('hero.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--color-gold);
+            color: var(--color-dark);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: var(--transition);
+            border: 2px solid var(--color-gold);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--color-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Catálogo */
+        .catalog {
+            padding: 6rem 2rem;
+            background-color: var(--color-white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            color: var(--color-dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--color-gold);
+            margin: 0.5rem auto;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product {
+            background-color: var(--color-white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .product.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-name {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark);
+        }
+
+        .product-desc {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--color-gold);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Sobre nosotros */
+        .about {
+            padding: 6rem 2rem;
+            background-color: #f9f9f9;
+            position: relative;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1601597111158-2fceff292cdc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=10') no-repeat center center/cover;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text h2 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-values {
+            list-style: none;
+        }
+
+        .about-values li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .about-values i {
+            color: var(--color-gold);
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Contacto */
+        .contact {
+            padding: 6rem 2rem;
+            background-color: var(--color-white);
+        }
+
+        .contact-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            padding-right: 2rem;
+        }
+
+        .contact-info h2 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark);
+        }
+
+        .contact-info p {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-details i {
+            color: var(--color-gold);
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+            width: 20px;
+        }
+
+        .whatsapp-group {
+            display: inline-block;
+            margin-top: 1rem;
+            background-color: #25D366;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .whatsapp-group:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .transfer-info {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border-left: 4px solid var(--color-gold);
+        }
+
+        .order-form {
+            background-color: #f9f9f9;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-form h3 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Redes sociales */
+        .social {
+            padding: 4rem 2rem;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+
+        .social h2 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--color-dark);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: var(--color-white);
+            color: var(--color-dark);
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px);
+            color: var(--color-gold);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--color-gold);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--color-white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-gold);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--color-white);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition);
+                gap: 2rem;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .social-icons {
+                flex-wrap: wrap;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 0.6rem 1.5rem;
+            }
+
+            .catalog,
+            .about,
+            .contact,
+            .social {
+                padding: 4rem 1rem;
+            }
+
+            .product-info {
+                padding: 1rem;
+            }
+
+            .order-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Encabezado fijo -->
+    <header id="header">
+        <a href="#" class="logo">Villa <span>da Parfum</span></a>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#home">Inicio</a></li>
+            <li><a href="#catalog">Catálogo</a></li>
+            <li><a href="#about">Sobre nosotros</a></li>
+            <li><a href="#contact">Contacto</a></li>
+        </ul>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Villa da Parfum — Elegancia que perdura</h1>
+            <p>Descubre la esencia de lo auténtico</p>
+            <a href="#catalog" class="btn">Explora nuestros perfumes</a>
+        </div>
+    </section>
+
+    <!-- Catálogo destacado -->
+    <section class="catalog" id="catalog">
+        <h2 class="section-title">Nuestros Productos</h2>
+        <div class="products">
+            <div class="product">
+                <div class="product-image">
+                    <img src="blue.jpg">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Blue Moon</h3>
+                    <p class="product-desc">Floral y fresca, delicada y romántica. Perfume clásico y femenino.</p>
+                    <p class="product-price">$3100</p>
+                </div>
+            </div>
+            <div class="product">
+                <div class="product-image">
+                    <img src="Vegero.jpg">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Vegeros</h3>
+                    <p class="product-desc">Esencia cubana de tabaco y cuero, fuerte y elegante. Para hombres auténticos.</p>
+                    <p class="product-price">$4100</p>
+                </div>
+            </div>
+            <div class="product">
+                <div class="product-image">
+                    <img src="Impacto.jpg" alt="Perfume Suchel Camacho 3">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Impacto</h3>
+                    <p class="product-desc">Aroma intenso y varonil con notas cítricas y amaderadas. Ideal para destacar de noche.</p>
+                    <p class="product-price">$4100</p>
+                </div>
+                </div>
+                <div class="product">
+                <div class="product-image">
+                    <img src="element.jpg">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Elements</h3>
+                    <p class="product-desc">Fragancia femenina floral y frutal, delicada y elegante. Ideal para resaltar tu lado romántico y moderno..</p>
+                    <p class="product-price">$3100</p>
+            </div>
+            </div>
+            <div class="product">
+                <div class="product-image">
+                    <img src="rebelde.jpg">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Rebelde</h3>
+                    <p class="product-desc">Fragancia masculina fuerte, con carácter. Cítricos y pimienta al inicio, cuero, lavanda y madera en el medio, y fondo de cedro, vetiver y almizcle. Ideal para quien no teme destacarse y romper reglas. </p>
+                    <p class="product-price">$3000</p>
+        </div>
+        </div>
+        <div class="product">
+                <div class="product-image">
+                    <img src="amore.jpg">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Amore Mio</h3>
+                    <p class="product-desc">Fragancia floral-frutal gourmand para mujer. Frescura frutal dulce al inicio, flores suaves que dan feminidad y fondo cálido que envuelve. Sensualidad y encanto natural.</p>
+                    <p class="product-price">$2400</p>
+                    </div>
+                    </div>
+                    <div class="product">
+                <div class="product-image">
+                    <img src="su.jpg">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">S&C</h3>
+                    <p class="product-desc">Fragancia masculina fresca y moderna con salida cítrica y marina, corazón aromático y fondo amaderado con ámbar. Elegante y versátilpara cualquier ocasión.</p>
+                    <p class="product-price">$4000</p>
+                    </div>
+                    </div>
+    </section>
+
+    <!-- Sobre nosotros -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 class="section-title">Sobre Nosotros</h2>
+                <p>Villa da Parfum nació de la pasión por los aromas auténticos. Desde nuestros inicios, nos hemos dedicado a ofrecer las mejores fragancias de la reconocida marca Suchel Camacho.</p>
+                <p>Nuestra misión es brindar experiencias olfativas únicas que perduran en la memoria, con productos de la más alta calidad y un servicio personalizado.</p>
+                <ul class="about-values">
+                    <li><i class="fas fa-star"></i> Autenticidad en cada esencia</li>
+                    <li><i class="fas fa-star"></i> Elegancia en cada detalle</li>
+                    <li><i class="fas fa-star"></i> Calidad garantizada</li>
+                </ul>
+            </div>
+            <div class="about-image">
+                <img src="nosotros.jpg" alt="Suchel Camacho Perfume">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contacto</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h2>¿Necesitas ayuda?</h2>
+                <p>Estamos aquí para asistirte. Contáctanos a través de cualquiera de nuestros canales.</p>
+                <ul class="contact-details">
+                    <li><i class="fas fa-phone"></i> Teléfonos: 51196751 y 56726907</li>
+                    <li><i class="fas fa-envelope"></i> Email: osorioosiel17@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Dirección: Santiago de Cuba, Universidad De Oriente, ISPJAM</li>
+                </ul>
+                <a href="https://chat.whatsapp.com/BUss3Pw43wx2TMKXoDCIcn" class="whatsapp-group" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Únete a nuestro grupo de WhatsApp
+                </a>
+                <div class="transfer-info">
+                    <p>Aceptamos transferencias a la tarjeta: 738384848484</p>
+                </div>
+            </div>
+            <div class="order-form">
+                <h3>Realiza tu pedido</h3>
+                <form id="whatsappOrderForm">
+                    <div class="form-group">
+                        <label for="name">Nombre completo</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product">Producto de interés</label>
+                        <select id="product" name="product" required>
+                            <option value="">Selecciona un producto</option>
+                            <option value="Blue Moon">Blue Moon - $3100</option>
+                            <option value="Vegero">Vegero - $4100</option>
+                            <option value="Impacto">Impacto - $4100</option>
+                            <option value="Elements">Elements - $3100</option>
+                            <option value="Rebelde">Rebelde - $3000</option>                           <option value="Amore Mio">Amore Mio - $2400</option>
+                            <option value="S&C">S&C- $4000</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje adicional</label>
+                        <textarea id="message" name="message" placeholder="Indica cualquier detalle adicional sobre tu pedido..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Enviar pedido por WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redes sociales -->
+    <section class="social">
+        <h2 class="section-title">Síguenos</h2>
+        <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Villa <span>da Parfum</span></div>
+            <ul class="footer-links">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#catalog">Catálogo</a></li>
+                <li><a href="#about">Sobre nosotros</a></li>
+                <li><a href="#contact">Contacto</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+            </ul>
+            <div class="copyright">
+                51196751--Desarrollador Web Osiel 
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Crear partículas de fondo
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const numberOfParticles = 30;
+            
+            for (let i = 0; i < numberOfParticles; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Tamaño aleatorio entre 3 y 8px
+                const size = Math.random() * 5 + 3;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posición aleatoria
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                
+                // Duración de animación aleatoria
+                const duration = Math.random() * 20 + 10;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Cambiar header al hacer scroll
+        function handleScroll() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Animación de productos al hacer scroll
+            const products = document.querySelectorAll('.product');
+            products.forEach(product => {
+                const productPosition = product.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                if (productPosition < screenPosition) {
+                    product.classList.add('visible');
+                }
+            });
+        }
+
+        // Menú móvil
+        function setupMobileMenu() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Cerrar menú al hacer clic en un enlace
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // Formulario de pedido por WhatsApp
+        function setupWhatsAppForm() {
+            const form = document.getElementById('whatsappOrderForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const product = document.getElementById('product').value;
+                const message = document.getElementById('message').value;
+                
+                // Crear mensaje para WhatsApp
+                const text = `Hola, me interesa hacer un pedido en Villa da Parfum:%0A%0A*Nombre:* ${name}%0A*Teléfono:* ${phone}%0A*Producto:* ${product}%0A*Mensaje:* ${message || 'Ninguno'}`;
+                
+                // Abrir WhatsApp con el mensaje
+                window.open(`https://wa.me/+5356726907?text=${text}`, '_blank');
+            });
+        }
+
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            setupMobileMenu();
+            setupWhatsAppForm();
+            window.addEventListener('scroll', handleScroll);
+            
+            // Trigger initial scroll check
+            handleScroll();
+        });
+    </script>
+</body>
+</html>
